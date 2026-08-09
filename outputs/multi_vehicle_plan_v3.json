@@ -1,0 +1,152 @@
+{
+  "n_vehicles": 1,
+  "vehicles": [
+    {
+      "vehicle_index": 1,
+      "best_order": [
+        "Stop2",
+        "Stop4",
+        "Stop3",
+        "Stop1"
+      ],
+      "n_stops": 4,
+      "total_predicted_time_s": 2550.517129142923,
+      "total_real_distance_m": 10642.00634297168,
+      "total_parcel_count": 20,
+      "total_volume_cm3": 200000.0,
+      "recommended_vehicle": "E-Cargo Bike",
+      "cf": 0.97,
+      "flags": [
+        "PACKING_DENSITY_HIGH"
+      ],
+      "fired_rules": [
+        {
+          "rule": "Rule 1 (Volume Constraint)",
+          "vehicle": "E-Cargo Bike",
+          "cf": 1.0,
+          "detail": "200,000 <= 200,000 -> True"
+        },
+        {
+          "rule": "Rule 2 (Stop-Count Constraint)",
+          "vehicle": "E-Cargo Bike",
+          "cf": 1.0,
+          "detail": "4 <= max_stops(40) -> True"
+        },
+        {
+          "rule": "Rule 3 (AND-combination)",
+          "vehicle": "E-Cargo Bike",
+          "cf": 1.0,
+          "detail": "min(fits_volume CF=1.0, fits_stops CF=1.0)"
+        },
+        {
+          "rule": "Rule 1 (Volume Constraint)",
+          "vehicle": "Compact Van",
+          "cf": 1.0,
+          "detail": "200,000 <= 2,000,000 -> True"
+        },
+        {
+          "rule": "Rule 2 (Stop-Count Constraint)",
+          "vehicle": "Compact Van",
+          "cf": 1.0,
+          "detail": "4 <= max_stops(80) -> True"
+        },
+        {
+          "rule": "Rule 3 (AND-combination)",
+          "vehicle": "Compact Van",
+          "cf": 1.0,
+          "detail": "min(fits_volume CF=1.0, fits_stops CF=1.0)"
+        },
+        {
+          "rule": "Rule 1 (Volume Constraint)",
+          "vehicle": "Electric Delivery Van (EDV)",
+          "cf": 1.0,
+          "detail": "200,000 <= 3,313,071 -> True"
+        },
+        {
+          "rule": "Rule 2 (Stop-Count Constraint)",
+          "vehicle": "Electric Delivery Van (EDV)",
+          "cf": 1.0,
+          "detail": "4 <= max_stops(150) -> True"
+        },
+        {
+          "rule": "Rule 3 (AND-combination)",
+          "vehicle": "Electric Delivery Van (EDV)",
+          "cf": 1.0,
+          "detail": "min(fits_volume CF=1.0, fits_stops CF=1.0)"
+        },
+        {
+          "rule": "Rule 1 (Volume Constraint)",
+          "vehicle": "Standard Step Van",
+          "cf": 1.0,
+          "detail": "200,000 <= 4,247,527 -> True"
+        },
+        {
+          "rule": "Rule 2 (Stop-Count Constraint)",
+          "vehicle": "Standard Step Van",
+          "cf": 1.0,
+          "detail": "4 <= max_stops(180) -> True"
+        },
+        {
+          "rule": "Rule 3 (AND-combination)",
+          "vehicle": "Standard Step Van",
+          "cf": 1.0,
+          "detail": "min(fits_volume CF=1.0, fits_stops CF=1.0)"
+        },
+        {
+          "rule": "Rule 1 (Volume Constraint)",
+          "vehicle": "Extended Van",
+          "cf": 1.0,
+          "detail": "200,000 <= 6,000,000 -> True"
+        },
+        {
+          "rule": "Rule 2 (Stop-Count Constraint)",
+          "vehicle": "Extended Van",
+          "cf": 1.0,
+          "detail": "4 <= max_stops(220) -> True"
+        },
+        {
+          "rule": "Rule 3 (AND-combination)",
+          "vehicle": "Extended Van",
+          "cf": 1.0,
+          "detail": "min(fits_volume CF=1.0, fits_stops CF=1.0)"
+        },
+        {
+          "rule": "Rule 1 (Volume Constraint)",
+          "vehicle": "Box Truck",
+          "cf": 1.0,
+          "detail": "200,000 <= 11,000,000 -> True"
+        },
+        {
+          "rule": "Rule 2 (Stop-Count Constraint)",
+          "vehicle": "Box Truck",
+          "cf": 1.0,
+          "detail": "4 <= max_stops(260) -> True"
+        },
+        {
+          "rule": "Rule 3 (AND-combination)",
+          "vehicle": "Box Truck",
+          "cf": 1.0,
+          "detail": "min(fits_volume CF=1.0, fits_stops CF=1.0)"
+        },
+        {
+          "rule": "Rule 7 (Smallest-Fit-First)",
+          "vehicle": "E-Cargo Bike",
+          "cf": 0.85,
+          "detail": "argmin(capacity_cm3) over 6 admissible -- source=mixed (CF 0.85)"
+        },
+        {
+          "rule": "Rule 4 (Preference, OR-combination)",
+          "vehicle": "E-Cargo Bike",
+          "cf": 0.9699999999999999,
+          "detail": "n_stops<=60 AND volume<=200,000 -- CONFIRMS E-Cargo Bike, CF = a+b-a*b per slide 171"
+        },
+        {
+          "rule": "Rule 8 (Advisory)",
+          "vehicle": "E-Cargo Bike",
+          "cf": 0.6,
+          "detail": "20 parcels / 4 stops = 5.00 > 3 -- flagged, not acted on"
+        }
+      ]
+    }
+  ]
+}

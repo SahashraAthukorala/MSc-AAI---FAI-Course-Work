@@ -1,0 +1,107 @@
+{
+  "_meta": {
+    "purpose": "Vehicle fleet knowledge base for rule-based resource-allocation decision logic (e.g. IF total_volume_cm3 <= capacity_cm3 AND total_weight_kg <= max_weight_kg THEN assign vehicle_class).",
+    "declared_illustrative": true,
+    "note": "Two fields (capacity_cm3 on Electric Delivery Van and Standard Step Van) are REAL, reused verbatim from data/lmrrc/ executor_capacity_cm3. Every other numeric field is declared/illustrative -- sized to be internally consistent (capacity, payload, cost, stops and range all increase monotonically with vehicle class) but not tied to a specific cited vehicle spec sheet. Each vehicle's own 'source' and 'note' fields state exactly which parts are real.",
+    "rule_engine_note": "Flat key -> primitive value per vehicle (no nesting beyond the 'constraints' list) -- safe for direct if/else constraint-checking functions or fact-base loading into pyknow / durable_rules.",
+    "citation_for_real_fields": "Merchan, D. et al. (2024) '2021 Amazon Last Mile Routing Research Challenge: Data Set', Transportation Science, 58(1), pp. 8-11."
+  },
+  "vehicles": [
+    {
+      "vehicle_class": "E-Cargo Bike",
+      "fleet_inventory_count": 15,
+      "capacity_cm3": 200000,
+      "capacity_m3": 0.2,
+      "max_weight_kg": 150,
+      "max_stops": 40,
+      "max_range_km": 25,
+      "cost_index_per_km": 0.04,
+      "constraints": [
+        "urban_pedestrian_zones_only",
+        "no_highway_travel",
+        "daylight_hours_only"
+      ],
+      "source": "mixed",
+      "note": "max_weight_kg is a REAL cited figure -- DPD UK (2020) 'Green delivery to 25 UK towns and cities by 2025', their electric-assisted cargo cycle payload. All other fields on this row are declared/illustrative."
+    },
+    {
+      "vehicle_class": "Compact Van",
+      "fleet_inventory_count": 25,
+      "capacity_cm3": 2000000,
+      "capacity_m3": 2.0,
+      "max_weight_kg": 600,
+      "max_stops": 80,
+      "max_range_km": 120,
+      "cost_index_per_km": 0.18,
+      "constraints": [
+        "requires_standard_licence"
+      ],
+      "source": "declared_illustrative",
+      "note": "Illustrative small panel-van class, scaled down from the real Amazon EDV capacity below. Not sourced from a specific cited vehicle model."
+    },
+    {
+      "vehicle_class": "Electric Delivery Van (EDV)",
+      "fleet_inventory_count": 40,
+      "capacity_cm3": 3313071,
+      "capacity_m3": 3.313,
+      "max_weight_kg": 900,
+      "max_stops": 150,
+      "max_range_km": 240,
+      "cost_index_per_km": 0.15,
+      "constraints": [
+        "requires_commercial_licence",
+        "ev_charging_required"
+      ],
+      "source": "mixed",
+      "note": "capacity_cm3 is REAL -- executor_capacity_cm3 from data/lmrrc/new_route_data.json, Amazon's actual real historical choice on 8 of 13 real routes ('Amazon Class A' elsewhere in this project). Renamed here to match Amazon's real, publicly reported Rivian-built Electric Delivery Van category -- the category is real, the other numeric fields (weight/stops/range/cost) are declared/illustrative, not a cited Rivian spec sheet."
+    },
+    {
+      "vehicle_class": "Standard Step Van",
+      "fleet_inventory_count": 30,
+      "capacity_cm3": 4247527,
+      "capacity_m3": 4.248,
+      "max_weight_kg": 1100,
+      "max_stops": 180,
+      "max_range_km": 200,
+      "cost_index_per_km": 0.28,
+      "constraints": [
+        "requires_commercial_licence",
+        "time_window_restricted"
+      ],
+      "source": "mixed",
+      "note": "capacity_cm3 is REAL -- executor_capacity_cm3 from data/lmrrc/new_route_data.json, Amazon's actual real historical choice on 5 of 13 real routes ('Amazon Class B' elsewhere in this project). Renamed here to match the step-van category Amazon's real DSP fleet is publicly reported to use. Other numeric fields are declared/illustrative."
+    },
+    {
+      "vehicle_class": "Extended Van",
+      "fleet_inventory_count": 15,
+      "capacity_cm3": 6000000,
+      "capacity_m3": 6.0,
+      "max_weight_kg": 1200,
+      "max_stops": 220,
+      "max_range_km": 300,
+      "cost_index_per_km": 0.35,
+      "constraints": [
+        "requires_commercial_licence"
+      ],
+      "source": "declared_illustrative",
+      "note": "Illustrative long-wheelbase/high-roof van class, scaled up from the real Standard Step Van capacity above. Not sourced from a specific cited vehicle model."
+    },
+    {
+      "vehicle_class": "Box Truck",
+      "fleet_inventory_count": 8,
+      "capacity_cm3": 11000000,
+      "capacity_m3": 11.0,
+      "max_weight_kg": 2200,
+      "max_stops": 260,
+      "max_range_km": 350,
+      "cost_index_per_km": 0.55,
+      "constraints": [
+        "requires_commercial_licence",
+        "no_urban_core_access",
+        "time_window_restricted"
+      ],
+      "source": "declared_illustrative",
+      "note": "Illustrative overflow class for demand beyond every real Amazon capacity observed in this dataset. Not sourced from a specific cited vehicle model."
+    }
+  ]
+}

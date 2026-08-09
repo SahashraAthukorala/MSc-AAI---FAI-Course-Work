@@ -1,0 +1,49 @@
+{
+  "target": "travel_time_s",
+  "features": [
+    "distance_m",
+    "same_zone",
+    "from_station",
+    "to_station",
+    "n_stops_in_route",
+    "departure_hour",
+    "capacity_cm3"
+  ],
+  "train_rows": 417824,
+  "chronological_test_rows": 42000,
+  "spatial_holdout_rows": 12000,
+  "spatial_holdout_station": "DAU1",
+  "split": "chronological 80/20 by date (excl. spatial hold-out) + whole-station spatial hold-out",
+  "winner": "Random Forest",
+  "winner_file": "route_cost_best_model.joblib",
+  "results": {
+    "Decision Tree": {
+      "chronological_test": {
+        "MAE": 68.81,
+        "RMSE": 99.79,
+        "R2": 0.8549,
+        "MAPE": 24.91
+      },
+      "spatial_holdout": {
+        "MAE": 86.18,
+        "RMSE": 124.05,
+        "R2": 0.8223,
+        "MAPE": 24.36
+      }
+    },
+    "Random Forest": {
+      "chronological_test": {
+        "MAE": 67.94,
+        "RMSE": 96.44,
+        "R2": 0.8645,
+        "MAPE": 24.57
+      },
+      "spatial_holdout": {
+        "MAE": 84.85,
+        "RMSE": 121.88,
+        "R2": 0.8285,
+        "MAPE": 24.19
+      }
+    }
+  }
+}

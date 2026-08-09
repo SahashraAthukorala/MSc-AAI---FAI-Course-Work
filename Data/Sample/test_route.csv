@@ -1,0 +1,6 @@
+type,label,lat,lng,departure_hour,parcel_count,volume_cm3
+depot,DEPOT,33.688122,-117.847178,8,20,200000
+stop,S1,33.6911,-117.8445,,,
+stop,S2,33.6853,-117.9,,,
+stop,S3,33.6918,-117.88,,,
+stop,S4,33.6876,-117.886,,,
